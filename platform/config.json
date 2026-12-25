@@ -1,0 +1,10 @@
+{
+  "appName": "Platform Console",
+  "screens": {
+    "dashboard": true,
+    "applications": true,
+    "users": true,
+    "appAssignments": true,
+    "appConfiguration": true
+  }
+}
