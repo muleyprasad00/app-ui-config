@@ -5,6 +5,7 @@
     "applications": true,
     "users": true,
     "appAssignments": true,
-    "appConfiguration": true
+    "appConfiguration": true,
+    "github": true
   }
 }
