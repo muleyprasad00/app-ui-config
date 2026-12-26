@@ -16,8 +16,7 @@
       "icon": "dashboard",
       "pageType": "dashboard",
       "roles": [
-        "admin",
-        "user"
+        "admin"
       ]
     },
     {
