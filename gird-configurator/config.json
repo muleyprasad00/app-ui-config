@@ -1,1 +1,75 @@
-{}
+{
+  "application": {
+    "name": "AG Grid Demo",
+    "icon": "grid",
+    "description": "Reusable AG Grid component demonstration."
+  },
+  "layout": {
+    "type": "sidebar"
+  },
+  "defaultLandingPage": "employees",
+  "navigation": [
+    {
+      "id": "employees",
+      "label": "Employees",
+      "route": "employees",
+      "icon": "users",
+      "pageType": "grid",
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "title": "Employees",
+      "description": "Manage and explore employee records.",
+      "config": {
+        "gridId": "employees-grid",
+        "dataSource": "employees",
+        "features": {
+          "sorting": true,
+          "filtering": true,
+          "pagination": true,
+          "columnResizing": true,
+          "columnReordering": true,
+          "columnVisibility": true,
+          "rowSelection": "multiple",
+          "rowGrouping": true,
+          "columnPinning": true,
+          "cellEditing": true,
+          "csvExport": true,
+          "globalSearch": true
+        }
+      }
+    },
+    {
+      "id": "products",
+      "label": "Products",
+      "route": "products",
+      "icon": "package",
+      "pageType": "grid",
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "title": "Products",
+      "description": "Manage and explore product records.",
+      "config": {
+        "gridId": "products-grid",
+        "dataSource": "products",
+        "features": {
+          "sorting": true,
+          "filtering": true,
+          "pagination": true,
+          "columnResizing": true,
+          "columnReordering": true,
+          "columnVisibility": true,
+          "rowSelection": "multiple",
+          "rowGrouping": true,
+          "columnPinning": true,
+          "cellEditing": true,
+          "csvExport": true,
+          "globalSearch": true
+        }
+      }
+    }
+  ]
+}
