@@ -1,8 +1,8 @@
 {
   "application": {
-    "name": "AG Grid Demo",
-    "icon": "grid",
-    "description": "Reusable AG Grid component demonstration."
+    "name": "Employee and Product Catalog",
+    "description": "Configuration-driven employee and product grids",
+    "showInLauncher": true
   },
   "layout": {
     "type": "sidebar"
@@ -12,62 +12,170 @@
     {
       "id": "employees",
       "label": "Employees",
-      "route": "employees",
-      "icon": "users",
-      "pageType": "grid",
-      "roles": [
-        "admin",
-        "user"
-      ],
       "title": "Employees",
-      "description": "Manage and explore employee records.",
-      "config": {
-        "gridId": "employees-grid",
+      "description": "Browse and manage the sample employee directory.",
+      "route": "employees",
+      "pageType": "grid",
+      "icon": "♙",
+      "grid": {
         "dataSource": "employees",
-        "features": {
-          "sorting": true,
-          "filtering": true,
+        "columnDefs": [
+          {
+            "field": "employeeId",
+            "headerName": "Employee ID",
+            "editable": false,
+            "minWidth": 125
+          },
+          {
+            "field": "name",
+            "headerName": "Name",
+            "editable": true,
+            "minWidth": 150
+          },
+          {
+            "field": "email",
+            "headerName": "Email",
+            "editable": true,
+            "minWidth": 210
+          },
+          {
+            "field": "department",
+            "headerName": "Department",
+            "rowGroup": true,
+            "enableRowGroup": true,
+            "hide": true
+          },
+          {
+            "field": "title",
+            "headerName": "Job title",
+            "editable": true,
+            "minWidth": 165
+          },
+          {
+            "field": "location",
+            "headerName": "Location",
+            "editable": true
+          },
+          {
+            "field": "salary",
+            "headerName": "Salary",
+            "editable": true,
+            "filter": "agNumberColumnFilter"
+          },
+          {
+            "field": "startDate",
+            "headerName": "Start date",
+            "editable": true,
+            "filter": "agDateColumnFilter"
+          },
+          {
+            "field": "active",
+            "headerName": "Active",
+            "editable": true,
+            "filter": "agSetColumnFilter"
+          }
+        ],
+        "options": {
+          "animateRows": true,
           "pagination": true,
-          "columnResizing": true,
-          "columnReordering": true,
-          "columnVisibility": true,
-          "rowSelection": "multiple",
-          "rowGrouping": true,
-          "columnPinning": true,
-          "cellEditing": true,
-          "csvExport": true,
-          "globalSearch": true
+          "paginationPageSize": 10,
+          "rowSelection": {
+            "mode": "multiRow",
+            "enableClickSelection": true
+          },
+          "rowGroupPanelShow": "always",
+          "groupDefaultExpanded": 1,
+          "sideBar": {
+            "toolPanels": [
+              "columns",
+              "filters"
+            ],
+            "defaultToolPanel": "columns"
+          },
+          "defaultColDef": {
+            "sortable": true,
+            "filter": true,
+            "resizable": true
+          }
         }
       }
     },
     {
       "id": "products",
       "label": "Products",
-      "route": "products",
-      "icon": "package",
-      "pageType": "grid",
-      "roles": [
-        "admin",
-        "user"
-      ],
       "title": "Products",
-      "description": "Manage and explore product records.",
-      "config": {
-        "gridId": "products-grid",
+      "description": "Browse and manage the sample product catalog.",
+      "route": "products",
+      "pageType": "grid",
+      "icon": "▦",
+      "grid": {
         "dataSource": "products",
-        "features": {
-          "sorting": true,
-          "filtering": true,
+        "columnDefs": [
+          {
+            "field": "sku",
+            "headerName": "SKU",
+            "editable": false,
+            "minWidth": 115
+          },
+          {
+            "field": "name",
+            "headerName": "Product",
+            "editable": true,
+            "minWidth": 185
+          },
+          {
+            "field": "category",
+            "headerName": "Category",
+            "rowGroup": true,
+            "enableRowGroup": true,
+            "hide": true
+          },
+          {
+            "field": "price",
+            "headerName": "Price",
+            "editable": true,
+            "filter": "agNumberColumnFilter"
+          },
+          {
+            "field": "stock",
+            "headerName": "Stock",
+            "editable": true,
+            "filter": "agNumberColumnFilter"
+          },
+          {
+            "field": "supplier",
+            "headerName": "Supplier",
+            "editable": true,
+            "minWidth": 160
+          },
+          {
+            "field": "status",
+            "headerName": "Status",
+            "editable": true
+          }
+        ],
+        "options": {
+          "animateRows": true,
           "pagination": true,
-          "columnResizing": true,
-          "columnReordering": true,
-          "columnVisibility": true,
-          "rowSelection": "multiple",
-          "rowGrouping": true,
-          "columnPinning": true,
-          "cellEditing": true,
-          "csvExport": true,
-          "globalSearch": true
+          "paginationPageSize": 10,
+          "rowSelection": {
+            "mode": "multiRow",
+            "enableClickSelection": true
+          },
+          "rowGroupPanelShow": "always",
+          "groupDefaultExpanded": 1,
+          "sideBar": {
+            "toolPanels": [
+              "columns",
+              "filters"
+            ],
+            "defaultToolPanel": "columns"
+          },
+          "defaultColDef": {
+            "sortable": true,
+            "filter": true,
+            "resizable": true
+          }
         }
       }
     }
