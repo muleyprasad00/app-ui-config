@@ -1,1 +1,54 @@
-{}
+{
+  "application": {
+    "name": "Construction Management",
+    "icon": "construction",
+    "description": "Construction project management."
+  },
+  "layout": {
+    "type": "sidebar"
+  },
+  "defaultLandingPage": "overview",
+  "navigation": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "route": "overview",
+      "icon": "dashboard",
+      "pageType": "content",
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "title": "Construction Overview",
+      "description": "Your construction management workspace."
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "route": "projects",
+      "icon": "projects",
+      "pageType": "content",
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "title": "Projects",
+      "description": "Project information will appear here.",
+      "children": [
+        {
+          "id": "active-projects",
+          "label": "Active Projects",
+          "route": "projects/active",
+          "icon": "active",
+          "pageType": "content",
+          "roles": [
+            "admin",
+            "user"
+          ],
+          "title": "Active Projects",
+          "description": "Active construction projects."
+        }
+      ]
+    }
+  ]
+}
