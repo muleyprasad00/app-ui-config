@@ -4,6 +4,21 @@
     "icon": "dashboard",
     "description": "Manage the App Platform."
   },
+  "home": {
+    "sidebarRoles": [
+      "super_admin",
+      "admin"
+    ],
+    "iconRoles": [
+      "admin",
+      "user"
+    ],
+    "defaultViewByRole": {
+      "super_admin": "dashboard",
+      "admin": "dashboard",
+      "user": "applications"
+    }
+  },
   "layout": {
     "type": "sidebar"
   },
@@ -49,8 +64,7 @@
       "icon": "configuration",
       "pageType": "configuration",
       "roles": [
-        "super_admin",
-        "admin"
+        "super_admin"
       ]
     },
     {
@@ -60,8 +74,7 @@
       "icon": "github",
       "pageType": "github",
       "roles": [
-        "super_admin",
-        "admin"
+        "super_admin"
       ]
     }
   ]
