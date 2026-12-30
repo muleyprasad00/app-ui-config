@@ -16,7 +16,7 @@
       "icon": "dashboard",
       "pageType": "dashboard",
       "roles": [
-        "admin"
+        "super_admin"
       ]
     },
     {
@@ -26,6 +26,7 @@
       "icon": "users",
       "pageType": "users",
       "roles": [
+        "super_admin",
         "admin"
       ]
     },
@@ -36,6 +37,7 @@
       "icon": "applications",
       "pageType": "applications",
       "roles": [
+        "super_admin",
         "admin"
       ]
     },
@@ -46,6 +48,7 @@
       "icon": "configuration",
       "pageType": "configuration",
       "roles": [
+        "super_admin",
         "admin"
       ]
     },
@@ -56,6 +59,7 @@
       "icon": "github",
       "pageType": "github",
       "roles": [
+        "super_admin",
         "admin"
       ]
     }
