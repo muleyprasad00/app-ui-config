@@ -6,8 +6,7 @@
   },
   "home": {
     "sidebarRoles": [
-      "super_admin",
-      "admin"
+      "super_admin"
     ],
     "iconRoles": [
       "admin",
@@ -15,7 +14,7 @@
     ],
     "defaultViewByRole": {
       "super_admin": "dashboard",
-      "admin": "dashboard",
+      "admin": "applications",
       "user": "applications"
     }
   },
