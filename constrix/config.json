@@ -87,6 +87,76 @@
             ]
           }
         },
+        "actions": [
+          {
+            "id": "add-project",
+            "label": "Add Project",
+            "method": "POST",
+            "endpoint": "/api/v1/projects/",
+            "roles": [
+              "admin"
+            ],
+            "fields": [
+              {
+                "name": "name",
+                "label": "Project Name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "project_code",
+                "label": "Project Code",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "location",
+                "label": "Location",
+                "type": "text"
+              },
+              {
+                "name": "estimated_budget",
+                "label": "Estimated Budget",
+                "type": "currency",
+                "required": true,
+                "min": 0
+              },
+              {
+                "name": "status",
+                "label": "Status",
+                "type": "select",
+                "defaultValue": "PLANNING",
+                "options": [
+                  {
+                    "label": "Planning",
+                    "value": "PLANNING"
+                  },
+                  {
+                    "label": "Active",
+                    "value": "ACTIVE"
+                  },
+                  {
+                    "label": "On Hold",
+                    "value": "ON_HOLD"
+                  },
+                  {
+                    "label": "Completed",
+                    "value": "COMPLETED"
+                  },
+                  {
+                    "label": "Cancelled",
+                    "value": "CANCELLED"
+                  }
+                ]
+              },
+              {
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              }
+            ]
+          }
+        ],
         "columnDefs": [
           {
             "field": "project_code",
@@ -152,6 +222,84 @@
             "totalPath": "total"
           }
         },
+        "actions": [
+          {
+            "id": "add-expense",
+            "label": "Add Expense",
+            "method": "POST",
+            "endpoint": "/api/v1/expenses/",
+            "roles": [
+              "admin"
+            ],
+            "fields": [
+              {
+                "name": "project_id",
+                "label": "Project ID",
+                "type": "number",
+                "required": true,
+                "min": 1
+              },
+              {
+                "name": "category_id",
+                "label": "Category ID",
+                "type": "number",
+                "required": true,
+                "min": 1
+              },
+              {
+                "name": "amount",
+                "label": "Amount",
+                "type": "currency",
+                "required": true,
+                "min": 0.01
+              },
+              {
+                "name": "expense_date",
+                "label": "Expense Date",
+                "type": "date",
+                "required": true
+              },
+              {
+                "name": "payment_mode",
+                "label": "Payment Mode",
+                "type": "select",
+                "defaultValue": "CASH",
+                "options": [
+                  {
+                    "label": "Cash",
+                    "value": "CASH"
+                  },
+                  {
+                    "label": "UPI",
+                    "value": "UPI"
+                  },
+                  {
+                    "label": "Bank Transfer",
+                    "value": "BANK_TRANSFER"
+                  },
+                  {
+                    "label": "Cheque",
+                    "value": "CHEQUE"
+                  },
+                  {
+                    "label": "Other",
+                    "value": "OTHER"
+                  }
+                ]
+              },
+              {
+                "name": "reference_number",
+                "label": "Reference Number",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              }
+            ]
+          }
+        ],
         "columnDefs": [
           {
             "field": "expense_date",
@@ -213,6 +361,30 @@
             ]
           }
         },
+        "actions": [
+          {
+            "id": "add-category",
+            "label": "Add Category",
+            "method": "POST",
+            "endpoint": "/api/v1/expense-categories/",
+            "roles": [
+              "admin"
+            ],
+            "fields": [
+              {
+                "name": "name",
+                "label": "Category Name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              }
+            ]
+          }
+        ],
         "columnDefs": [
           {
             "field": "name",
@@ -258,6 +430,50 @@
             ]
           }
         },
+        "actions": [
+          {
+            "id": "add-progress",
+            "label": "Add Progress Report",
+            "method": "POST",
+            "endpoint": "/api/v1/progress/",
+            "roles": [
+              "admin",
+              "user"
+            ],
+            "fields": [
+              {
+                "name": "project_id",
+                "label": "Project ID",
+                "type": "number",
+                "required": true,
+                "min": 1
+              },
+              {
+                "name": "report_date",
+                "label": "Report Date",
+                "type": "date",
+                "required": true
+              },
+              {
+                "name": "workers_count",
+                "label": "Workers Count",
+                "type": "number",
+                "required": true,
+                "min": 0
+              },
+              {
+                "name": "weather",
+                "label": "Weather",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "label": "Summary",
+                "type": "textarea"
+              }
+            ]
+          }
+        ],
         "columnDefs": [
           {
             "field": "report_date",
@@ -311,6 +527,74 @@
             ]
           }
         },
+        "actions": [
+          {
+            "id": "add-attachment",
+            "label": "Add Attachment",
+            "method": "POST",
+            "endpoint": "/api/v1/attachments/",
+            "roles": [
+              "admin",
+              "user"
+            ],
+            "fields": [
+              {
+                "name": "project_id",
+                "label": "Project ID",
+                "type": "number",
+                "required": true,
+                "min": 1
+              },
+              {
+                "name": "related_entity_type",
+                "label": "Entity Type",
+                "type": "select",
+                "required": true,
+                "options": [
+                  {
+                    "label": "Project",
+                    "value": "PROJECT"
+                  },
+                  {
+                    "label": "Expense",
+                    "value": "EXPENSE"
+                  },
+                  {
+                    "label": "Daily Progress",
+                    "value": "DAILY_PROGRESS"
+                  }
+                ]
+              },
+              {
+                "name": "related_entity_id",
+                "label": "Entity ID",
+                "type": "number",
+                "required": true,
+                "min": 1
+              },
+              {
+                "name": "file_name",
+                "label": "File Name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "file_type",
+                "label": "MIME Type",
+                "type": "text",
+                "required": true,
+                "placeholder": "application/pdf"
+              },
+              {
+                "name": "file_size",
+                "label": "File Size (bytes)",
+                "type": "number",
+                "required": true,
+                "min": 1
+              }
+            ]
+          }
+        ],
         "columnDefs": [
           {
             "field": "file_name",
