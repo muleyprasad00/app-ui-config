@@ -223,6 +223,17 @@
                 "type": "textarea"
               }
             ]
+          },
+          {
+            "id": "delete-project",
+            "label": "Archive Project",
+            "method": "DELETE",
+            "endpoint": "/api/v1/projects/{id}",
+            "scope": "row",
+            "roles": [
+              "admin"
+            ],
+            "confirmMessage": "Archive this project?"
           }
         ],
         "columnDefs": [
@@ -447,6 +458,17 @@
                 "type": "textarea"
               }
             ]
+          },
+          {
+            "id": "delete-expense",
+            "label": "Archive Expense",
+            "method": "DELETE",
+            "endpoint": "/api/v1/expenses/{id}",
+            "scope": "row",
+            "roles": [
+              "admin"
+            ],
+            "confirmMessage": "Archive this expense?"
           }
         ],
         "columnDefs": [
@@ -559,6 +581,17 @@
                 "type": "textarea"
               }
             ]
+          },
+          {
+            "id": "delete-category",
+            "label": "Deactivate Category",
+            "method": "DELETE",
+            "endpoint": "/api/v1/expense-categories/{id}",
+            "scope": "row",
+            "roles": [
+              "admin"
+            ],
+            "confirmMessage": "Deactivate this expense category?"
           }
         ],
         "columnDefs": [
@@ -583,6 +616,7 @@
       "route": "daily-progress",
       "pageType": "grid",
       "icon": "projects",
+      "visible": false,
       "title": "Daily Progress",
       "description": "Track daily manpower and construction activities",
       "roles": [
@@ -682,6 +716,17 @@
                 "type": "textarea"
               }
             ]
+          },
+          {
+            "id": "delete-progress",
+            "label": "Archive Progress Report",
+            "method": "DELETE",
+            "endpoint": "/api/v1/progress/{id}",
+            "scope": "row",
+            "roles": [
+              "admin"
+            ],
+            "confirmMessage": "Archive this progress report?"
           }
         ],
         "columnDefs": [
@@ -718,6 +763,7 @@
       "route": "attachments",
       "pageType": "grid",
       "icon": "applications",
+      "visible": false,
       "title": "Attachments",
       "description": "Metadata for receipts, progress photos, and project documents",
       "roles": [
