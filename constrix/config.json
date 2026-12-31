@@ -155,6 +155,74 @@
                 "type": "textarea"
               }
             ]
+          },
+          {
+            "id": "edit-project",
+            "label": "Edit Project",
+            "method": "PUT",
+            "endpoint": "/api/v1/projects/{id}",
+            "scope": "row",
+            "roles": [
+              "admin"
+            ],
+            "fields": [
+              {
+                "name": "name",
+                "label": "Project Name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "project_code",
+                "label": "Project Code",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "location",
+                "label": "Location",
+                "type": "text"
+              },
+              {
+                "name": "estimated_budget",
+                "label": "Estimated Budget",
+                "type": "currency",
+                "required": true,
+                "min": 0
+              },
+              {
+                "name": "status",
+                "label": "Status",
+                "type": "select",
+                "options": [
+                  {
+                    "label": "Planning",
+                    "value": "PLANNING"
+                  },
+                  {
+                    "label": "Active",
+                    "value": "ACTIVE"
+                  },
+                  {
+                    "label": "On Hold",
+                    "value": "ON_HOLD"
+                  },
+                  {
+                    "label": "Completed",
+                    "value": "COMPLETED"
+                  },
+                  {
+                    "label": "Cancelled",
+                    "value": "CANCELLED"
+                  }
+                ]
+              },
+              {
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              }
+            ]
           }
         ],
         "columnDefs": [
@@ -234,17 +302,25 @@
             "fields": [
               {
                 "name": "project_id",
-                "label": "Project ID",
-                "type": "number",
+                "label": "Project",
+                "type": "select",
                 "required": true,
-                "min": 1
+                "optionsSource": {
+                  "endpoint": "/api/v1/projects/",
+                  "labelField": "name",
+                  "valueField": "id"
+                }
               },
               {
                 "name": "category_id",
-                "label": "Category ID",
-                "type": "number",
+                "label": "Category",
+                "type": "select",
                 "required": true,
-                "min": 1
+                "optionsSource": {
+                  "endpoint": "/api/v1/expense-categories/",
+                  "labelField": "name",
+                  "valueField": "id"
+                }
               },
               {
                 "name": "amount",
@@ -298,6 +374,79 @@
                 "type": "textarea"
               }
             ]
+          },
+          {
+            "id": "edit-expense",
+            "label": "Edit Expense",
+            "method": "PUT",
+            "endpoint": "/api/v1/expenses/{id}",
+            "scope": "row",
+            "roles": [
+              "admin"
+            ],
+            "fields": [
+              {
+                "name": "category_id",
+                "label": "Category",
+                "type": "select",
+                "required": true,
+                "optionsSource": {
+                  "endpoint": "/api/v1/expense-categories/",
+                  "labelField": "name",
+                  "valueField": "id"
+                }
+              },
+              {
+                "name": "amount",
+                "label": "Amount",
+                "type": "currency",
+                "required": true,
+                "min": 0.01
+              },
+              {
+                "name": "expense_date",
+                "label": "Expense Date",
+                "type": "date",
+                "required": true
+              },
+              {
+                "name": "payment_mode",
+                "label": "Payment Mode",
+                "type": "select",
+                "options": [
+                  {
+                    "label": "Cash",
+                    "value": "CASH"
+                  },
+                  {
+                    "label": "UPI",
+                    "value": "UPI"
+                  },
+                  {
+                    "label": "Bank Transfer",
+                    "value": "BANK_TRANSFER"
+                  },
+                  {
+                    "label": "Cheque",
+                    "value": "CHEQUE"
+                  },
+                  {
+                    "label": "Other",
+                    "value": "OTHER"
+                  }
+                ]
+              },
+              {
+                "name": "reference_number",
+                "label": "Reference Number",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              }
+            ]
           }
         ],
         "columnDefs": [
@@ -306,12 +455,16 @@
             "headerName": "Date"
           },
           {
-            "field": "project_id",
-            "headerName": "Project ID"
+            "field": "project_code",
+            "headerName": "Project Code"
           },
           {
-            "field": "category_id",
-            "headerName": "Category ID"
+            "field": "project_name",
+            "headerName": "Project Name"
+          },
+          {
+            "field": "category_name",
+            "headerName": "Category Name"
           },
           {
             "field": "amount",
@@ -367,6 +520,29 @@
             "label": "Add Category",
             "method": "POST",
             "endpoint": "/api/v1/expense-categories/",
+            "roles": [
+              "admin"
+            ],
+            "fields": [
+              {
+                "name": "name",
+                "label": "Category Name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              }
+            ]
+          },
+          {
+            "id": "edit-category",
+            "label": "Edit Category",
+            "method": "PUT",
+            "endpoint": "/api/v1/expense-categories/{id}",
+            "scope": "row",
             "roles": [
               "admin"
             ],
@@ -443,10 +619,14 @@
             "fields": [
               {
                 "name": "project_id",
-                "label": "Project ID",
-                "type": "number",
+                "label": "Project",
+                "type": "select",
                 "required": true,
-                "min": 1
+                "optionsSource": {
+                  "endpoint": "/api/v1/projects/",
+                  "labelField": "name",
+                  "valueField": "id"
+                }
               },
               {
                 "name": "report_date",
@@ -454,6 +634,36 @@
                 "type": "date",
                 "required": true
               },
+              {
+                "name": "workers_count",
+                "label": "Workers Count",
+                "type": "number",
+                "required": true,
+                "min": 0
+              },
+              {
+                "name": "weather",
+                "label": "Weather",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "label": "Summary",
+                "type": "textarea"
+              }
+            ]
+          },
+          {
+            "id": "edit-progress",
+            "label": "Edit Progress",
+            "method": "PUT",
+            "endpoint": "/api/v1/progress/{id}",
+            "scope": "row",
+            "roles": [
+              "admin",
+              "user"
+            ],
+            "fields": [
               {
                 "name": "workers_count",
                 "label": "Workers Count",
@@ -480,8 +690,12 @@
             "headerName": "Report Date"
           },
           {
-            "field": "project_id",
-            "headerName": "Project ID"
+            "field": "project_code",
+            "headerName": "Project Code"
+          },
+          {
+            "field": "project_name",
+            "headerName": "Project Name"
           },
           {
             "field": "workers_count",
@@ -540,10 +754,14 @@
             "fields": [
               {
                 "name": "project_id",
-                "label": "Project ID",
-                "type": "number",
+                "label": "Project",
+                "type": "select",
                 "required": true,
-                "min": 1
+                "optionsSource": {
+                  "endpoint": "/api/v1/projects/",
+                  "labelField": "name",
+                  "valueField": "id"
+                }
               },
               {
                 "name": "related_entity_type",
