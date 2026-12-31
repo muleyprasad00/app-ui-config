@@ -1,6 +1,6 @@
 {
   "application": {
-    "name": "Constix",
+    "name": "Constrix",
     "icon": "projects",
     "description": "Construction project, expense, and daily progress management",
     "showInLauncher": true
@@ -8,15 +8,15 @@
   "layout": {
     "type": "sidebar"
   },
-  "defaultLandingPage": "constix-dashboard",
+  "defaultLandingPage": "constrix-dashboard",
   "navigation": [
     {
-      "id": "constix-dashboard",
+      "id": "constrix-dashboard",
       "label": "Dashboard",
       "route": "dashboard",
       "pageType": "configured-dashboard",
       "icon": "dashboard",
-      "title": "Constix Dashboard",
+      "title": "Constrix Dashboard",
       "description": "Overall construction portfolio KPIs",
       "roles": [
         "admin",
@@ -59,7 +59,7 @@
       }
     },
     {
-      "id": "constix-projects",
+      "id": "constrix-projects",
       "label": "Projects",
       "route": "projects",
       "pageType": "grid",
@@ -120,7 +120,7 @@
       }
     },
     {
-      "id": "constix-expenses",
+      "id": "constrix-expenses",
       "label": "Expenses",
       "route": "expenses",
       "pageType": "grid",
@@ -185,7 +185,7 @@
       }
     },
     {
-      "id": "constix-expense-categories",
+      "id": "constrix-expense-categories",
       "label": "Expense Categories",
       "route": "expense-categories",
       "pageType": "grid",
@@ -230,7 +230,7 @@
       }
     },
     {
-      "id": "constix-progress",
+      "id": "constrix-progress",
       "label": "Daily Progress",
       "route": "daily-progress",
       "pageType": "grid",
@@ -283,7 +283,7 @@
       }
     },
     {
-      "id": "constix-attachments",
+      "id": "constrix-attachments",
       "label": "Attachments",
       "route": "attachments",
       "pageType": "grid",
